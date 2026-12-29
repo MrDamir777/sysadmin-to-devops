@@ -37,12 +37,14 @@
 ```bash
 #!/bin/bash
 
-STATUS=\$(curl -s https://example.com | jq -r '.status')
+# Пример разбора JSON-ответа из файла или локального API-эндпоинта
+# Содержимое health.json: {"status": "healthy", "version": "1.2.0"}
+STATUS=\$(jq -r '.status' health.json)
 
 if [ "\$STATUS" = "healthy" ]; then
-    echo "[OK] API работает"
+    echo "[OK] Сервис работает"
 else
-    echo "[ERROR] Статус API: \$STATUS"
+    echo "[ERROR] Статус сервиса: \$STATUS"
     exit 1
 fi
 ```

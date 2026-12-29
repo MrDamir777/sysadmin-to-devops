@@ -43,10 +43,10 @@
 
 SERVICE="cron"
 
-if systemctl is-active -q "\$SERVICE"; then
-    echo "[OK] Служба \$SERVICE работает"
+if systemctl is-active -q "$SERVICE"; then
+    echo "[OK] Служба $SERVICE работает"
 else
-    echo "[ERROR] Служба \$SERVICE неактивна!"
+    echo "[ERROR] Служба $SERVICE неактивна!"
     exit 1
 fi
 ```

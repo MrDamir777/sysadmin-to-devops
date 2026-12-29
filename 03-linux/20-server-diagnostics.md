@@ -43,13 +43,13 @@
 ```bash
 #!/bin/bash
 
-DISK_USE=\$(df -h / | awk 'NR==2 {print \$5}' | tr -d '%')
+DISK_USE=$(df -h / | awk 'NR==2 {print $5}' | tr -d '%')
 
-if [ "\$DISK_USE" -ge 85 ]; then
-    echo "[ALERT] Корневой раздел заполнен на \${DISK_USE}%!"
+if [ "$DISK_USE" -ge 85 ]; then
+    echo "[ALERT] Корневой раздел заполнен на ${DISK_USE}%!"
     exit 2
 else
-    echo "[OK] Использование диска в норме: \${DISK_USE}%"
+    echo "[OK] Использование диска в норме: ${DISK_USE}%"
     exit 0
 fi
 ```
